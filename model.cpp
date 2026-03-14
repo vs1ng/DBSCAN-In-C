@@ -1,5 +1,6 @@
 #include <iostream>
 #include <math.h>
+#include <ostream>
 #include <string>
 #define r0 return 0
 
@@ -22,32 +23,25 @@ int P[30][3] = {
 };
 
 // what were gonna do is, 0: unvisited
-//                        1: node
-//                        2: corner point
-//                        3: outlier
+//                        N: node
+//                        C: corner point
+//                        O: outlier
+//                       <i> : index of whatever point it is linked to 
 
-double e = 7.00;
+double epsilon = 7.00;
 char MinPts = 3;
-  
+ 
+
 int main(){
-    for(int i = 0; i < 15 ; i++){
-        if ( P[i][2] == 0 ){
-            std::string STATE = "UNVISITED";
-            std::cout << "Point: " << "X: "<< P[i][0] << " Y: " << P[i][1] << " State: "<< STATE << std::endl;
-            continue;
-        } else if ( P[i][2] == 1 ) {
-            std::string STATE = "NODE";
-            std::cout << "Point: " << "X: "<< P[i][0] << " Y: " << P[i][1] << " State: "<< STATE << std::endl;
-            continue;
-        } else if ( P[i][2] == 2 ) {
-            std::string STATE = "CORNER";
-            std::cout << "Point: " << "X: "<< P[i][0] << " Y: " << P[i][1] << " State: "<< STATE << std::endl;
-            continue;
-        } else if ( P[i][2] == 3 ) {
-            std::string STATE = "OUTLIER.";
-            std::cout << "Point: " << "X: "<< P[i][0] << " Y: " << P[i][1] << " State: "<< STATE << std::endl;
-            continue;
-        }
-    r0;
+    char STATE;
+    for(int i = 0 ; i < 15 ; i++){
+        std::cout << "Index of Current Point:  "
+                  << i
+                  << "\tCoords: "
+                  <<  "X:\t" 
+                  << *(P[i]+0) 
+                  << " Y:\t" 
+                  << *(P[i]+1) 
+                  << std::endl;
     }
 }
