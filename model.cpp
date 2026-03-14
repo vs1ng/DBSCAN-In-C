@@ -1,7 +1,9 @@
 #include <iostream>
+#include <iterator>
 #include <math.h>
 #include <ostream>
 #include <string>
+#define LIMIT 15
 #define r0 return 0
 
 int P[30][3] = {
@@ -30,19 +32,57 @@ int P[30][3] = {
 
 double epsilon = 7.00;
 char MinPts = 3;
- 
 
+double Nsqrt(double V){
+    double G = V/2;
+    for(int i = 0; i < 20;i++){
+        G = (0.5)*((G)+(V/G));
+    }
+    return G;
+}
+
+double distance(double X1, double X2, double Y1, double Y2){
+    return Nsqrt((((X1-X2)*(X1-X2))+((Y1-Y2)*(Y1-Y2)))) ;
+}
 int main(){
     char STATE;
-    for(int i = 0 ; i < 15 ; i++){
-        std::cout << "Index of Current Point:  "
+    for(int i = 0 ; i < LIMIT ; i++){
+        std::cout << "Point: "
                   << i
-                  << "\tCoords: "
+                  << "\t\nCoords: "
                   <<  "X:\t" 
                   << *(P[i]+0) 
                   << " Y:\t" 
                   << *(P[i]+1) 
                   << std::endl;
+        int j;
+        if ( i == 0 ){
+            j = 1;
+        } else if ( i == LIMIT-1 ){
+            j = 0;
+        } else {
+            j = 0;
+        }
+        for (; j < 15 ; j++){
+            if (i == j){
+                ++j;
+                std::cout   << "\tw.r.t Point:\t"
+                            << "X:\t"
+                            << *(P[j]+0) 
+                            << "Y:\t"
+                            << *(P[j]+1)
+                            << std::endl;
+            } else {
+                std::cout   << "\tw.r.t Point:\t"
+                            << "X:\t"
+                            << *(P[j]+0) 
+                            << "Y:\t"
+                            << *(P[j]+1)
+                            << std::endl;
+            }
+       }
+    
     }
+
    r0; 
 }
