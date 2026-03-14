@@ -44,4 +44,5 @@ int main(){
                   << *(P[i]+1) 
                   << std::endl;
     }
+   r0; 
 }
