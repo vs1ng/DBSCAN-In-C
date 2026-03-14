@@ -47,13 +47,13 @@ double distance(double X1, double X2, double Y1, double Y2){
 int main(){
     char STATE;
     for(int i = 0 ; i < LIMIT ; i++){
-        std::cout << "Point: "
+        std::cout << "\033[0;32mPoint: "
                   << i
                   << "\t\nCoords: "
                   <<  "X:\t" 
                   << *(P[i]+0) 
                   << " Y:\t" 
-                  << *(P[i]+1) 
+                  << *(P[i]+1) << "\033[0m"
                   << std::endl;
         int j;
         if ( i == 0 ){
@@ -65,6 +65,18 @@ int main(){
         }
         for (; j < 15 ; j++){
             if (i != j){
+                double DIST =  distance(*(P[i]+0), *(P[j]+0), *(P[i]+1), *(P[j]+1));
+                double* DISTPTR = &DIST;
+                std::string ENC;
+                if ( (int)*DISTPTR < epsilon ) {
+                    ENC = "\033[0;32m";
+                } else if ( (int)*DISTPTR > epsilon ) {
+                    ENC = "\033[0;31m";
+                } else if ( (int)*DISTPTR == epsilon ) {
+                    ENC = "\033[0;34m";
+                } else {
+                    ENC = "\033[0;37im";
+                }
                 std::cout   << "\tw.r.t Point:\t"
                             << j
                             << " Placed: "
@@ -72,6 +84,10 @@ int main(){
                             << *(P[j]+0) 
                             << "\tY:\t"
                             << *(P[j]+1)
+                            << "\tDistance:"
+                            << ENC
+                            << *DISTPTR 
+                            << "\033[0m" 
                             << std::endl;
             }
        }
