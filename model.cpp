@@ -64,19 +64,13 @@ int main(){
             j = 0;
         }
         for (; j < 15 ; j++){
-            if (i == j){
-                ++j;
+            if (i != j){
                 std::cout   << "\tw.r.t Point:\t"
+                            << j
+                            << " Placed: "
                             << "X:\t"
                             << *(P[j]+0) 
-                            << "Y:\t"
-                            << *(P[j]+1)
-                            << std::endl;
-            } else {
-                std::cout   << "\tw.r.t Point:\t"
-                            << "X:\t"
-                            << *(P[j]+0) 
-                            << "Y:\t"
+                            << "\tY:\t"
                             << *(P[j]+1)
                             << std::endl;
             }
