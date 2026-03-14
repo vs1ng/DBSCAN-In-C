@@ -1,8 +1,11 @@
 #include <iostream>
+#include <vector>
 #include <iterator>
 #include <math.h>
 #include <ostream>
 #include <string>
+#include <map>
+
 #define LIMIT 15
 #define r0 return 0
 
@@ -46,6 +49,8 @@ double distance(double X1, double X2, double Y1, double Y2){
 }
 int main(){
     char STATE;
+    std::vector<int> PinsideEps;
+    std::multimap<int,std::vector<int>> Neighbhorhoods;
     for(int i = 0 ; i < LIMIT ; i++){
         std::cout << "\033[0;32mPoint: "
                   << i
@@ -69,6 +74,9 @@ int main(){
                 double* DISTPTR = &DIST;
                 std::string ENC;
                 if ( (int)round(*DISTPTR) <= epsilon ) {
+                    // yea this point is in the neighbhorhood
+                    std::vector<int> PunderEPS = {*(P[j]+0),*(P[j]+1)};
+                    Neighbhorhoods.insert({i,PunderEPS});
                     ENC = "\033[0;32m";
                 } else if ( (int)round(*DISTPTR) > epsilon ) {
                     ENC = "\033[0;31m";
@@ -89,8 +97,19 @@ int main(){
                             << std::endl;
             }
        }
-    
     }
+    std::multimap<int, std::vector<int>>::iterator IT;
+    
+    for( IT = Neighbhorhoods.begin() ; IT != Neighbhorhoods.end() ; IT++){
+        std::cout   << "Point " << (*IT).first 
+                    << " neighbor at: (" 
+                    << (*IT).second[0] 
+                    << "," 
+                    << (*IT).second[1] 
+                    << ")" 
+                    << std::endl;
+        }
+   
 
    r0; 
 }
