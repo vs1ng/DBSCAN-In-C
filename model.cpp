@@ -68,12 +68,10 @@ int main(){
                 double DIST =  distance(*(P[i]+0), *(P[j]+0), *(P[i]+1), *(P[j]+1));
                 double* DISTPTR = &DIST;
                 std::string ENC;
-                if ( (int)*DISTPTR < epsilon ) {
+                if ( (int)round(*DISTPTR) <= epsilon ) {
                     ENC = "\033[0;32m";
-                } else if ( (int)*DISTPTR > epsilon ) {
+                } else if ( (int)round(*DISTPTR) > epsilon ) {
                     ENC = "\033[0;31m";
-                } else if ( (int)*DISTPTR == epsilon ) {
-                    ENC = "\033[0;34m";
                 } else {
                     ENC = "\033[0;37im";
                 }
