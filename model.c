@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <math.h>
+typedef double DBL;
 
 int P[30][3] = {
                 {11,12,0},
@@ -18,3 +19,11 @@ int P[30][3] = {
                 {21,20,0},
                 {18,13,0}
 };
+
+DBL distance(DBL X1,DBL X2, DBL Y1, DBL Y2){
+    return sqrt(
+                pow((X1-X2),2)
+              + pow((Y1-Y2),2)
+            );
+}
+
