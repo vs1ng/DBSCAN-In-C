@@ -87,7 +87,9 @@ int main(){
             P[i][2]=categoryCount;
             printf("CORE POINT ID: %i",categoryCount);
             for(int k = 0; k < SZE; k++){
-                P[k][2] = categoryCount;
+                if ( distance(P[i][0], P[k][0], P[i][1], P[k][1]) <= e){
+                    P[k][2] = categoryCount;
+                }
             }        
         } else if ( C >= 1 && C < MinPts){
             puts("BORDER POINT.");
