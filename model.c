@@ -24,7 +24,7 @@ int P[SZE][3] = {
                    {18,13,-1}
 };
 
-const DBL e = 7;
+const DBL e = 4;
 const int MinPts = 3;
 
 DBL distance(DBL X1, DBL X2, DBL Y1, DBL Y2) {
