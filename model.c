@@ -31,8 +31,21 @@ DBL distance(DBL X1,DBL X2, DBL Y1, DBL Y2){
 }
 
 int main(){
+    int j;
     for(int i = 0; i < SZE; i++){
         printf("Pos:\t%i\tX:\t%i\tY:\t%i\n",i,P[i][0],P[i][1]);
+        if(i==0){
+            j=1;
+        }else if (i==SZE-1){
+            j=0;
+        }else{
+            j=i;
+        }
+        for(;j <SZE;j++){
+            if (j!=i){
+                printf("\tPos:\t%i\tX:\t%i\tY:\t%i\n",j,P[j][0],P[j][1]);
+            }
+        }
     }
     r0;
 }
