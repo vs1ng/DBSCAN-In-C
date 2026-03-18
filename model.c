@@ -47,6 +47,7 @@ int main(){
         for(;j <SZE;j++){
             if (j!=i){
                 if ( distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1)) <= e ){
+                    /*
                     printf("\t\033[0;32mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
                             j,
                             P[j][0],
@@ -54,7 +55,10 @@ int main(){
                             j,
                             distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
                     );
+                    */
+                    printf("\t\033[0;32mPoint No.%i is eligable.\033[0m\n",j);
                 } else {
+                    /*
                     printf("\t\033[0;31mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
                             j,
                             P[j][0],
@@ -62,6 +66,8 @@ int main(){
                             j,
                             distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
                     );
+                    */
+                    printf("\t\033[0;31mPoint No.%i is NOT eligable.\033[0m\n",j);
 
                 }
             }
