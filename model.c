@@ -36,7 +36,7 @@ DBL distance(DBL X1,DBL X2, DBL Y1, DBL Y2){
 int main(){
     int j;
     for(int i = 0; i < SZE; i++){
-        printf("\033[0;31mPoint No.%i\tX:\t%i\tY:\t%i\033[0m\n",i,P[i][0],P[i][1]);
+        printf("\033[0;36mPoint No.%i\tX:\t%i\tY:\t%i\033[0m\n",i,P[i][0],P[i][1]);
         if(i==0){
             j=1;
         }else if (i==SZE-1){
@@ -46,13 +46,24 @@ int main(){
         }
         for(;j <SZE;j++){
             if (j!=i){
-                printf("\t\033[0;32mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
-                        j,
-                        P[j][0],
-                        P[j][1],
-                        j,
-                        distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
-                );
+                if ( distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1)) <= e ){
+                    printf("\t\033[0;32mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
+                            j,
+                            P[j][0],
+                            P[j][1],
+                            j,
+                            distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
+                    );
+                } else {
+                    printf("\t\033[0;31mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
+                            j,
+                            P[j][0],
+                            P[j][1],
+                            j,
+                            distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
+                    );
+
+                }
             }
         }
     }
