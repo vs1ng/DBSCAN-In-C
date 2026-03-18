@@ -36,6 +36,7 @@ DBL distance(DBL X1,DBL X2, DBL Y1, DBL Y2){
 int main(){
     int j;
     for(int i = 0; i < SZE; i++){
+        int C;
         printf("\033[0;36mPoint No.%i\tX:\t%i\tY:\t%i\033[0m\n",i,P[i][0],P[i][1]);
         if(i==0){
             j=1;
@@ -56,7 +57,8 @@ int main(){
                             distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
                     );
                     */
-                    printf("\t\033[0;32mPoint No.%i is eligable.\033[0m\n",j);
+                    printf("\t\033[0;32mPoint No.%i is within e.\033[0m\n",j);
+                    C++;
                 } else {
                     /*
                     printf("\t\033[0;31mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
@@ -67,11 +69,19 @@ int main(){
                             distance(*(P[i]+0),*(P[j]+0),*(P[i]+1),*(P[j]+1))
                     );
                     */
-                    printf("\t\033[0;31mPoint No.%i is NOT eligable.\033[0m\n",j);
+                    printf("\t\033[0;31mPoint No.%i is NOT within e.\033[0m\n",j);
 
                 }
             }
         }
+        if ( C >= MinPts ){
+            puts("CORE POINT.");
+        } else if ( C == 1 ){
+            puts("BORDER POINT.");
+        } else if ( C == 0 ){
+            puts("NOISE.");
+        }
+        C = 0;
     }
     r0;
 }
