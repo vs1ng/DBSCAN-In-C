@@ -39,7 +39,7 @@ int main(){
         }else if (i==SZE-1){
             j=0;
         }else{
-            j=i;
+            j=0;
         }
         for(;j <SZE;j++){
             if (j!=i){
