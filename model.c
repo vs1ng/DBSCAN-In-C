@@ -6,25 +6,28 @@ typedef double DBL;
 #define SZE 15
 
 int P[SZE][3] = {
-                {11,12,99},
-                {10,9,99},
-                {10,10,99},
-                {12,11,99},
-                {9,10,99},
-                {8,9,99},
-                {15,16,99},
-                {16,15,99},
-                {14,17,99},
-                {2,3,99},
-                {3,2,99},
-                {1,4,99},
-                {20,21,99},
-                {21,20,99},
-                {18,13,99}
+                {11,12,-1},
+                {10,9,-1},
+                {10,10,-1},
+                {12,11,-1},
+                {9,10,-1},
+                {8,9,-1},
+                {15,16,-1},
+                {16,15,-1},
+                {14,17,-1},
+                {2,3,-1},
+                {3,2,-1},
+                {1,4,-1},
+                {20,21,-1},
+                {21,20,-1},
+                {18,13,-1}
 };
 
-// tags: 99 -> unvisited, any int not 99 -> under that point
-
+/*
+ * -1 -> unvisted, 
+ * -2 -> border point
+ *  index of point
+*/
 const DBL e = 7;
 const int MinPts = 3;
 
@@ -36,9 +39,13 @@ DBL distance(DBL X1,DBL X2, DBL Y1, DBL Y2){
 }
 
 int main(){
+    int categoryCount = 0;
     int j;
     for(int i = 0; i < SZE; i++){
-        int C;
+        if (P[i][2] != -1 && P[i][2] != -2){
+            continue;
+        }
+        int C = 0;
         printf("\033[0;36mPoint No.%i\tX:\t%i\tY:\t%i\033[0m\n",i,P[i][0],P[i][1]);
         if(i==0){
             j=1;
@@ -61,7 +68,6 @@ int main(){
                     */
                     printf("\t\033[0;32mPoint No.%i is within e.\033[0m\n",j);
                     C++;
-                    P[i][2] = j;
                 } else {
                     /*
                     printf("\t\033[0;31mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
@@ -78,9 +84,14 @@ int main(){
             }
         }
         if ( C >= MinPts ){
-            puts("CORE POINT.");
-        } else if ( C == 1 ){
+            P[i][2]=categoryCount;
+            printf("CORE POINT ID: %i",categoryCount);
+            for(int k = 0; k < SZE; k++){
+                P[k][2] = categoryCount;
+            }        
+        } else if ( C >= 1 && C < MinPts){
             puts("BORDER POINT.");
+            P[i][2] = -2;
         } else if ( C == 0 ){
             puts("NOISE.");
         } else {
