@@ -6,22 +6,24 @@ typedef double DBL;
 #define SZE 15
 
 int P[SZE][3] = {
-                {11,12,0},
-                {10,9,0},
-                {10,10,0},
-                {12,11,0},
-                {9,10,0},
-                {8,9,0},
-                {15,16,0},
-                {16,15,0},
-                {14,17,0},
-                {2,3,0},
-                {3,2,0},
-                {1,4,0},
-                {20,21,0},
-                {21,20,0},
-                {18,13,0}
+                {11,12,99},
+                {10,9,99},
+                {10,10,99},
+                {12,11,99},
+                {9,10,99},
+                {8,9,99},
+                {15,16,99},
+                {16,15,99},
+                {14,17,99},
+                {2,3,99},
+                {3,2,99},
+                {1,4,99},
+                {20,21,99},
+                {21,20,99},
+                {18,13,99}
 };
+
+// tags: 99 -> unvisited, any int not 99 -> under that point
 
 const DBL e = 7;
 const int MinPts = 3;
@@ -59,6 +61,7 @@ int main(){
                     */
                     printf("\t\033[0;32mPoint No.%i is within e.\033[0m\n",j);
                     C++;
+                    P[i][2] = j;
                 } else {
                     /*
                     printf("\t\033[0;31mPoint No.%i\tX:\t%i\tY:\t%i\tD from Point No.%i:\t%f\n\033[0m",
@@ -80,6 +83,8 @@ int main(){
             puts("BORDER POINT.");
         } else if ( C == 0 ){
             puts("NOISE.");
+        } else {
+            printf("MEMBER UNDER POINT %i\n",P[i][2]);
         }
         C = 0;
     }
